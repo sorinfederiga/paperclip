@@ -2376,6 +2376,9 @@ export function toolAccessService(
             mcpAuthMode: input.authMode ?? "auto",
             mcpPreserveAccess: Boolean(retainedConnection && (retainedConnection.status === "active" || asRecord(retainedConnection.config).mcpPreserveAccess === true)),
           } : {}),
+          ...(method?.credentialExchange === "github_app_installation" ? {
+            mcpPreserveAccess: Boolean(retainedConnection && (retainedConnection.status === "active" || asRecord(retainedConnection.config).mcpPreserveAccess === true)),
+          } : {}),
           ...(galleryEntry.slug === "posthog" ? { safeDefault: true } : {}),
           ...(galleryEntry.plugin?.legacyTools ? { legacyPluginTools: true } : {}),
           // Telem.AI attributes each search to the Paperclip company, agent,
@@ -3563,6 +3566,7 @@ export function toolAccessService(
       && (
         isRemoteMcpConnectorMethod(connection.config.sourceTemplateKey, connection.config.connectionMethodKey)
         || preservesCustomMcpAccess
+        || isGitHubAppConnection(connection)
       )
     ) {
       const [profile] = await db.select().from(toolProfiles).where(and(
