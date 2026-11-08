@@ -3109,6 +3109,25 @@
       "reviewedAt": "2026-12-04",
       "liveProof": "not-run",
       "evidenceLimit": "Public MCP and OAuth metadata and local non-registering preflight verified. mcp:publish and mcp:spend are intentionally withheld from default OAuth scopes so external publishing and ad spend stay opt-in. No live Okara account token, tool discovery, or governed write run was completed in this change."
+    },
+    {
+      "app": "github",
+      "method": "app-installation",
+      "auth": "api_key",
+      "policy": "provider-key",
+      "requestedScopes": [],
+      "capability": "write",
+      "supportedActions": "Governed hosted MCP repository, issue, pull-request and Actions tools; managed shell Git, gh, and authorized server repository reads. Selected repositories and template or custom permissions restrict every installation token. User-only get_me is excluded.",
+      "evidence": [
+        "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app",
+        "https://docs.github.com/en/rest/apps/apps#create-an-installation-access-token-for-an-app",
+        "https://github.com/github/github-mcp-server/blob/main/docs/policies-and-governance.md#2-remote-github-mcp-server",
+        "https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md"
+      ],
+      "reviewedAt": "2026-10-24",
+      "liveProof": "not-run",
+      "keyPermissions": "The App installation must grant the selected repositories and permissions. Templates request contents, pull requests and issues; Custom requests exactly the permissions you enter. Approve updated App permissions in GitHub installation settings.",
+      "evidenceLimit": "Provider and MCP protocol tests are fixtures. Account-bound MCP discovery, read/write calls, bot attribution, renewal, rotation and revocation need live acceptance."
     }
   ]
 }
