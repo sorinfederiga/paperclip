@@ -3011,6 +3011,25 @@
       "reviewedAt": "2026-11-18",
       "liveProof": "2026-11-18 spike in the Paperclip dev AWS account (doc/plans/2026-11-17-aws-connector-and-minted-credentials.md, Spike findings): a Paperclip-signed connection token assumed its role, another connection's token was denied, the bearer exchange and tools/list passed, and run_script read and wrote. A read-only session read and AWS refused its write. Both access-key paths obtained a bearer. The production connector path itself is not yet live-tested.",
       "keyPermissions": "Use a dedicated IAM user for this connection. It needs AWSMCPSignInOAuthAccessPolicy, sts:GetFederationToken, and the permissions agents should have; Paperclip cannot raise them."
+    },
+    {
+      "app": "github",
+      "method": "app-installation",
+      "auth": "api_key",
+      "policy": "provider-key",
+      "requestedScopes": [],
+      "capability": "write",
+      "supportedActions": "Governed hosted MCP repository, issue, pull-request and Actions tools; managed shell Git, gh, and authorized server repository reads. Selected repositories and template or custom permissions restrict every installation token. User-only get_me is excluded.",
+      "evidence": [
+        "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app",
+        "https://docs.github.com/en/rest/apps/apps#create-an-installation-access-token-for-an-app",
+        "https://github.com/github/github-mcp-server/blob/main/docs/policies-and-governance.md#2-remote-github-mcp-server",
+        "https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md"
+      ],
+      "reviewedAt": "2026-10-24",
+      "liveProof": "not-run",
+      "keyPermissions": "The App installation must grant the selected repositories and permissions. Templates request contents, pull requests and issues; Custom requests exactly the permissions you enter. Approve updated App permissions in GitHub installation settings.",
+      "evidenceLimit": "Provider and MCP protocol tests are fixtures. Account-bound MCP discovery, read/write calls, bot attribution, renewal, rotation and revocation need live acceptance."
     }
   ]
 }

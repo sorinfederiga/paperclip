@@ -2057,7 +2057,9 @@ for (const app of apps) {
     }
     if (review.keyPermissions) {
       for (const credential of connectionMethod.credentialFields ?? []) {
-        if (credential.secret !== false) credential.helperMd = review.keyPermissions;
+        if (credential.secret === false) continue;
+        if (connectionMethod.credentialExchange === "github_app_installation" && credential.helperMd) continue;
+        credential.helperMd = review.keyPermissions;
       }
     }
     if (app.slug === "planetscale") {
@@ -2097,6 +2099,7 @@ const validateApp = (app) => {
       connectionMethod.auth === "api_key" &&
       !connectionMethod.keyPlacement &&
       !connectionMethod.credentialMinter &&
+      !(app.slug === "github" && connectionMethod.credentialExchange === "github_app_installation" && ["rest_api", "mcp_remote"].includes(connectionMethod.transport)) &&
       (connectionMethod.purpose ?? "tool") !== "channel"
     )
       throw new Error(
