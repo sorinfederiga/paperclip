@@ -1110,8 +1110,12 @@ export async function execute(ctx: AdapterExecutionContext): Promise<AdapterExec
         ),
       );
       const managedBilling = resolveManagedOpenAiBilling(config.managedAiRouting);
-      const billingType = managedBilling?.billingType ?? resolveCodexBillingType(effectiveEnv);
-      const biller = managedBilling?.biller ?? resolveCodexBiller(effectiveEnv, billingType);
+      const localUnsloth = (!executionTarget || executionTarget.kind === "local") &&
+        command === "/etc/paperclip/codex-unsloth/codex";
+      const billingType = managedBilling?.billingType ??
+        (localUnsloth ? "api" : resolveCodexBillingType(effectiveEnv));
+      const biller = managedBilling?.biller ??
+        (localUnsloth ? "unsloth" : resolveCodexBiller(effectiveEnv, billingType));
       const networkScope = parseLocalProcessNetworkScope(config.networkScope);
       const filesystemScope = parseLocalProcessFilesystemScope(config.filesystemScope);
       const localProcessSandbox: LocalProcessSandboxOptions | null =
