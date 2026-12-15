@@ -2397,7 +2397,8 @@ function StandardConnectionSetupFlow({
         ? "all_agents"
         : { agentIds: Array.from(installAgentIds) };
       const preservingSavedAccess = Boolean(
-        connected.connection.config?.mcpPreserveAccess === true
+        retainedGitHubApp
+        || connected.connection.config?.mcpPreserveAccess === true
         || (
           editAuthRequested
           && reconnectConnection

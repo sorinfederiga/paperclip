@@ -453,12 +453,12 @@ export async function resolveManagedGitHubIdentitySelection(
         return grants.filter((grant) => grant.kind === "user" && delegatedIds.has(grant.id));
       })
     : [];
-  const sharedGrants = grants.filter(grant => grant.kind === "organization" && githubConnections.some(connection =>
+  const organizationAppGrants = grants.filter(grant => grant.kind === "organization" && githubConnections.some(connection =>
     connection.id === grant.connectionId && connection.credentialPolicy === "shared" && isGitHubAppConnection(connection)));
-  const [sharedAudience, responsibleMembership] = sharedGrants.length === 0 ? [[], []] : await Promise.all([
+  const [sharedAudience, responsibleMembership] = organizationAppGrants.length === 0 ? [[], []] : await Promise.all([
     db.select().from(connectionGrantMembers).where(and(
       eq(connectionGrantMembers.companyId, companyId),
-      inArray(connectionGrantMembers.grantId, sharedGrants.map(grant => grant.id)),
+      inArray(connectionGrantMembers.grantId, organizationAppGrants.map(grant => grant.id)),
       eq(connectionGrantMembers.subjectType, "user"),
     )),
     context.responsibleUserId ? db.select({ id: companyMemberships.id }).from(companyMemberships).where(and(
@@ -466,7 +466,7 @@ export async function resolveManagedGitHubIdentitySelection(
       eq(companyMemberships.principalId, context.responsibleUserId), eq(companyMemberships.status, "active"),
     )).limit(1) : Promise.resolve([]),
   ]);
-  const shared = sharedGrants.filter(grant => {
+  const shared = organizationAppGrants.filter(grant => {
     if (context.responsibleUserId && responsibleMembership.length === 0) return false;
     const audience = sharedAudience.filter(member => member.grantId === grant.id);
     return audience.length === 0 || audience.some(member => member.subjectId === context.responsibleUserId);
