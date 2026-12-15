@@ -19136,12 +19136,9 @@ describeEmbeddedPostgres("tool access service", () => {
     const connected = await service.connectGalleryApp(company.id, {
       ...input, ...(scenario === "app-installation-explicit-app" ? { applicationId: application!.id } : {}),
     }, actor);
-    if (previousMethod === "app-installation") {
-      expect(connected.connectionId).not.toBe(previous!.id);
-      expect(await service.getConnection(previous!.id, company.id)).toMatchObject({ status: previousStatus });
-    } else {
-      expect(connected.connectionId).toBe(previous!.id);
-    }
+    // Fresh setup keeps removed identities archived in this release, for every method.
+    expect(connected.connectionId).not.toBe(previous!.id);
+    expect(await service.getConnection(previous!.id, company.id)).toMatchObject({ status: previousStatus });
     expect(await service.getConnection(connected.connectionId, company.id)).toMatchObject({
       transport: "mcp_remote", config: { connectionMethodKey: "app-installation", methodConfig: input.configValues },
     });

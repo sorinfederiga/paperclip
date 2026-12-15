@@ -479,6 +479,11 @@ describeEmbeddedPostgres("connectionIntentService", () => {
             auth: "api_key",
             purpose: "tool",
           }),
+          expect.objectContaining({
+            key: "app-installation",
+            label: "Custom GitHub App",
+            auth: "api_key",
+          }),
         ],
       }),
     );
@@ -490,11 +495,6 @@ describeEmbeddedPostgres("connectionIntentService", () => {
             key: "copilot-token",
             purpose: "ai",
             setupPath: expect.stringMatching(/\/apps\/connect\?source=github-copilot$/),
-          }),
-          expect.objectContaining({
-            key: "app-installation",
-            label: "Custom GitHub App",
-            auth: "api_key",
           }),
         ],
       }),
